@@ -85,12 +85,9 @@ class _HomeScreenState extends State<HomeScreen> {
     final wa = st.settings.whatsappNumber;
     if (wa.isEmpty) return;
     final sel = st.getSelectedPack(p);
-    final msg = 'Namaste ${st.settings.brandName}! I want price/bulk Negotiation for:
-'
-        '• Item: ${p.title}${p.titleHi.isNotEmpty ? ' (${p.titleHi})' : ''}
-'
-        '• Weight/Pack: ${sel.label}
-'
+    final msg = 'Namaste ${st.settings.brandName}! I want price/bulk Negotiation for:\n'
+        '• Item: ${p.title}${p.titleHi.isNotEmpty ? ' (${p.titleHi})' : ''}\n'
+        '• Weight/Pack: ${sel.label}\n'
         '• Listed Rate: ₹${sel.price.toStringAsFixed(2)}';
     await launchUrl(Uri.parse('https://wa.me/$wa?text=${Uri.encodeComponent(msg)}'), mode: LaunchMode.externalApplication);
   }

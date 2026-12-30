@@ -139,13 +139,10 @@ class _CheckoutScreenState extends State<CheckoutScreen> {
     final wa = st.settings.whatsappNumber;
     if (wa.isEmpty) return;
     final totals = st.calcTotals(discount: _couponDiscount, useWallet: _useWallet);
-    final lines = st.cart.values.map((l) => '- ${l.title} (${l.packLabel} x ${l.qty}): ₹${l.lineSubtotal.toStringAsFixed(2)}').join('
-');
+    final lines = st.cart.values.map((l) => '- ${l.title} (${l.packLabel} x ${l.qty}): ₹${l.lineSubtotal.toStringAsFixed(2)}').join('\n');
     final txt = _placedCode != null
         ? 'Namaste ${st.settings.brandName}! I placed order $_placedCode and want price/bulk Negotiation.'
-        : 'Namaste ${st.settings.brandName}! Negotiation Request:
-$lines
-Total: ₹${totals['grand']!.toStringAsFixed(2)}';
+        : 'Namaste ${st.settings.brandName}! Negotiation Request:\n$lines\nTotal: ₹${totals['grand']!.toStringAsFixed(2)}';
     await launchUrl(Uri.parse('https://wa.me/$wa?text=${Uri.encodeComponent(txt)}'), mode: LaunchMode.externalApplication);
   }
 
@@ -170,8 +167,7 @@ Total: ₹${totals['grand']!.toStringAsFixed(2)}';
                         const SizedBox(height: 12),
                         Text('Order Confirmed: $_placedCode', style: const TextStyle(fontSize: 18, fontWeight: FontWeight.w900, color: Color(0xFF0A5C36))),
                         const SizedBox(height: 6),
-                        Text('Next-Day Slot: $_placedSlot
-Payable: ₹${_placedTotal.toStringAsFixed(2)}', textAlign: TextAlign.center),
+                        Text('Next-Day Slot: $_placedSlot\nPayable: ₹${_placedTotal.toStringAsFixed(2)}', textAlign: TextAlign.center),
                         const SizedBox(height: 18),
                         Wrap(
                           spacing: 10, runSpacing: 10, alignment: WrapAlignment.center,

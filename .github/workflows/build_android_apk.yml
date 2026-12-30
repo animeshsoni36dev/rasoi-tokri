@@ -1,39 +1,52 @@
 name: Build Rasoi Tokri Android APK
+
 on:
   push:
     branches: [ main, master ]
   workflow_dispatch:
+
 jobs:
   build_apk:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - uses: actions/setup-java@v4
+
+      - uses: actions/setup-java@v5
         with:
           distribution: 'temurin'
           java-version: '17'
+
       - uses: subosito/flutter-action@v2
         with:
           channel: 'stable'
           cache: true
+
       - name: Preserve Rasoi Tokri icons & manifests, refresh Gradle wrapper
         run: |
-          mkdir -p /tmp/rt_bak
-          cp -r android/app/src/main/res /tmp/rt_bak/res
+          mkdir -p /tmp/rt_bak/res
+          cp -r android/app/src/main/res/mipmap-* /tmp/rt_bak/res/
           cp android/app/src/main/AndroidManifest.xml /tmp/rt_bak/AndroidManifest.xml
           cp -r ios/Runner/Assets.xcassets /tmp/rt_bak/Assets.xcassets
           cp ios/Runner/Info.plist /tmp/rt_bak/Info.plist
+          rm -rf android/app/src/main/kotlin
           flutter create --platforms=android,ios --org com.rasoitokri --project-name rasoi_tokri_app .
-          cp -r /tmp/rt_bak/res/* android/app/src/main/res/
+          rm -f test/widget_test.dart
+          cp -r /tmp/rt_bak/res/mipmap-* android/app/src/main/res/
           cp /tmp/rt_bak/AndroidManifest.xml android/app/src/main/AndroidManifest.xml
           cp -r /tmp/rt_bak/Assets.xcassets/* ios/Runner/Assets.xcassets/
           cp /tmp/rt_bak/Info.plist ios/Runner/Info.plist
-      - name: Build Release APK
+
+      - name: Install dependencies & verify Dart code
         run: |
           flutter pub get
-          flutter build apk --release
+          flutter analyze --no-fatal-infos --no-fatal-warnings
+
+      - name: Build Release APK
+        run: flutter build apk --release
+
       - name: Upload Rasoi Tokri Release APK
         uses: actions/upload-artifact@v4
         with:
           name: rasoi-tokri-android-release-apk
           path: build/app/outputs/flutter-apk/app-release.apk
+          if-no-files-found: error

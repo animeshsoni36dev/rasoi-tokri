@@ -1,7 +1,7 @@
 name: rasoi_tokri_app
 description: Rasoi Tokri Customer & Delivery Mobile App (Android & iOS) — Fresh • Local • Daily
 publish_to: 'none'
-version: 1.5.2+7
+version: 1.5.2+8
 
 environment:
   sdk: '>=3.2.0 <4.0.0'
